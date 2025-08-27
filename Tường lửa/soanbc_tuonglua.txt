@@ -1,0 +1,126 @@
+CHƯƠNG  1: MÔ TẢ DỊCH VỤ LỌC
+PHẦN 1: CÁC LOẠI DỊCH VỤ LỌC
+
+I. XÁC ĐỊNH PHẠM VI LỌC
+1. Lọc theo nguồn (source)
+- IP cụ thể, nhóm IP, lớp mạng (subnet mask inside)
+VD: Chỉ chặn mxh cho nhóm học sinh mà không chặn giáo viên.
+
+2. Lọc theo đích (destination)
+- IP đích, domain đích, nhóm (IP, domain), Lọc theo quốc gia...
+VD: nhóm các MXH(facebook, youtube, zalo, tiktok...), Game(gamevui.vn...)
+
+3. Lọc theo dịch vụ, giao thức, cổng...
+- DV: HTTP, HTTPS, SSH, FTP, TELNET
+- GIAO THỨC: 
+VD: Cấm giao thức UDP ở bất kỳ cổng nào(không cho call trong giờ làm việc, chơi game trực tuyến...)
+- Cấm cổng … theo bất kỳ giao thức nào.
+
+4. Lọc theo ứng dụng/thư mục/tệp
+VD: chặn trên url khi người dùng truy cập thư mục có từ ngữ không lành mạnh, nằm trong danh sách cấm
+
+5. Lọc theo nội dung: chỉ áp dụng cho HTTP và FTP
+- ActiveX, Java Applet
+- Chứa từ ngữ bị cấm
+VD:
+	- Từ khóa: "game", "chat",...
+	- Nội dung đồi trụy, bạo lực, chính trị,...
+
+6. Lọc theo thời gian
+- Giờ hành chính (7h-17h): không được call, chơi game, mạng xã hội...
+- Ngoài giờ có thể truy cập thoải mái
+- Lọc theo thứ: (Thứ 7, CN)
+VD: chỉ cho truy cập mạng xã hội vào ngoài giờ hành chính mỗi ngày và cả ngày T7,CN
+
+7. Lọc theo hướng
+VD: 
+	- Chỉ cho inside ra ngoài mà không cho bên ngoài truy cập vào bên trong.
+	- Chỉ cho truy cập vào DZM qua địa chỉ IP của outside pfsense
+
+8. Ngoài ra:
+- Cấm truy cập VPN để vượt tường lửa.
+- AAA: Đúng user mới cho truy cập dịch vụ nào đó (https...)
+
+II. THIẾT LẬP QUY TẮC (RULES)
+1. QUY TẮC CHẶN (DENY/BLOCK)
+VD: Chặn tất cả các IP độc hại đã biết, chặn MXH, chặn giao thức, cổng 21 (ftp) nếu không sử dụng.
+
+2. QUY TẮC CHO PHÉP (ALLOW):
+VD: Cho phép vào vùng DMZ qua cổng 80, 443, 53,...
+
+3. QUY TẮT NAT.
+- Ẩn IP nội bộ.
+- Chuyển hướng cổng (PORT FORWARD).
+- Giảm tiêu tốn tài nguyên.
+
+III. GHI LOGGING, THỐNG KÊ.
+1. Giám sát: theo dõi phát hiện vi phạm.
+- Ai vi phạm quy tắc lọc? Bao giờ? Vào đâu? Ai cố gắn vượt rào(VPN)?
+
+2. PHÂN TÍCH SỰ CỐ BẢO MẬT (FORENSICS)
+- Hỗ trợ xử lý sự cố.
+- Phát hiện truy cập bất thường.
+
+3. LẬP BÁO CÁO, THỐNG KÊ, GIÁM SÁT NGƯỜI DÙNG.
+- Dữ liệu log có thể tạo biểu đồ, báo cáo giúp dễ quản lý.
+- Báo cáo mỗi tuần xem ai bị chặn nhiều nhất.
+- 
+
+
+PHẦN 2: PHẦN MỀM SỬ DỤNG
+- VMware tạo và quản lý máy ảo trên máy tính vật lý
+- GNS3 tạo topology
+- Các thiết bị ảo hóa của cisco
+VD: ASA, Router(IOS), Switch,...
+- Pfsense
+- Các máy ảo bổ trợ chạy trên vmware: kali, ubuntu, ubuntu server
+
+PHẦN 3: LÝ DO CHỌN THIẾT BỊ
+I. TẠI SAO KHÔNG THỂ CHỌN ROUTER CÓ CHỨC NĂNG TƯỜNG LỬA
+- Chức năng lọc cơ bản IP/Port, giới hạng ở lớp 3/4
+- Không có khả năng lọc ứng dụng (không nhận diện được URL...)
+- Hiệu xuất xử lý gói tin tốt, nhưng không tối ưu cho security
+- Không có khả năng mở rộng.
+- Không ghi log, thống kê, báo cáo như firewall chuyên dụng.
+
+II. LÝ DO CHỌN PFSENSE THAY VÌ ASA
+- pfSense (Nguồn mở): miễn phí, có giao diện GUI trực quan đơn giản cho người mới, dễ mở rộng, cộng đồng mạnh, nhiều hướng dẫn chi tiết, rất nhẹ và mượt.
+- Cisco ASA (Thiết bị chuyên dụng): cần license để mở giới hạng, nó chủ yếu dùng CLI khó với người mới, tài liệu chủ yếu đến từ cisco, rất nặng, cần ít nhất 2Gb RAM
+
+CHƯƠNG 2: CẤU HÌNH DỊCH VỤ LỌC CHI TIẾT VỚI PFSENSE
+
+1. NAT OVERLOAD (PAT) TỪ INSIDE RA OUTSIDE
+Mục tiêu: Che địa chỉ nội bộ, giảm tiêu tốn tài nguyên.
+
+2. NAT (PORT FORWARD) TỪ OUTSIDE VÀO DMZ
+Mục tiêu: Bảo vệ lớp DMZ (không cho truy cập sâu vào DMZ)
+
+3. LỌC PORT (CỔNG)
+Mục tiêu: Chặn truy cập web không an toàn từ trong ra ngoài qua cổng 80(HTTP)
+
+4. LỌC ĐỊA CHỈ IP NGUỒN/ĐÍCH
+Mục tiêu: 
+- Lọc ip nguy hiểm, đọc hại bên ngoài.
+- Giới hạng truy cập theo địa chỉ IP, Nhóm IP, Lớp mạng.
+
+5. LỌC TÊN MIỀN.
+Mục tiêu:
+- Chặn truy cập đến các trang web, nhóm trang web cụ thể: facebook.com, youtube.com, chat.zalo.me …
+
+6. LỌC GIAO THỨC.
+Giao thức tầng 3/4: ICMP, TCP, UDP,…
+Giao thức tầng 7 (ứng dụng): HTTP, HTTPS, DNS,...
+Mục tiêu:
+- Kiểm soát lưu lượng, băng thông(trong giờ làm việc không cho call, game online...)
+- Tăng cường bảo mật, chỉ cho phép những giao thức cần thiết, còn lại chặn.
+
+7. Lọc thư mục, file nguy hiểm, trái phép trên url.
+Mục tiêu: chặn đường dẫn nguy hiểm, lọc các URL độc hại.
+
+9. GIỚI HẠNG BĂNG THÔNG.
+10. XÁC THỰC NGƯỜI DÙNG.
+
+11. LỌC VPN.
+Mục tiêu: không cho sử dụng VPN để vượt tường lửa.
+
+12. GHI LOG THỐNG KÊ BÁO CÁO.

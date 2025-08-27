@@ -1,0 +1,109 @@
+slide 1:
+Xin chào thầy và các bạn, em tên là Lê Hải Đăng, hôm nay em sẽ trình bày báo cáo niên luận ngành với chủ đề "ứng dụng máy học phát hiện tấn công web"
+
+slide 2:
+Nhóm em gồm 2 thành viên, Em là Lê Hải Đăng sẽ đại diện trình bài phần lý thuyết và bạn Gia Bảo sẽ đại diện trình bày demo
+
+slide 3: 
+Đầu tiên là tóm tắt nội dung thì nội dung bài báo cáo gồm 7 phần
+
+slide 4:
+Đến với phần 1: Tổng quan và lý thuyết, phần 1 la mã, máy học là gì?
+
+slide 5: 
+Máy học là một lĩnh vực quan trọng của AI và khoa học máy tính.
+giúp hệ thống tự học từ dữ liệu để dự đoán hoặc ra quyết định mà không cần lập trình chi tiết.
+
+Quá trình học bao gồm dữ liệu + một thuật toán nào đó gọi là quá trình học sẽ thu được mô hình, từ đó có thể dự đoán.
+
+slide 6:
+Dữ liệu cần chú ý là phải nhiều và sạch, nó là nền tảng để mô hình máy học thông minh.
+- Dữ liệu càng nhiều: mô hình càng dễ học, dễ phát hiện quy luật và khả năng khái quát cao hơn.
+- Dữ liệu càng sạch: mô hình càng ít lỗi, ít nhiễu, nhanh hơn, tránh bị thiên lệch.
+
+slide 7: Thuật toán:
+chọn thuật toán phù hợp với lĩnh vực triển khai:
+- tránh overfiting hay underfiting
+- so sánh nhiều mô hình xem mô hình nào phù hợp nhất (có bài toán cần nhanh nhưng độ chính xác có thể thấp chút đỉnh cũng được, có mô hình có thể lâu nhưng cần độ chính xác cao, ví dụ phát hiện ung thư chẵn hạng,...)
+- điều chỉnh tham số cho tối ưu(VD: KNN thì điều chỉnh tham số k, rừng thì có thể điều chỉnh số lượng cây, độ sâu,...)
+
+slide 10: Phương pháp học máy, 
+có 4 phương pháp, nhóm em sẽ tập trung vào phương pháp đầu, học có giám sát 
+- có nhãng
+
+slide 12: Ứng dụng máy học trong an ninh mạng
+- Hệ thống phát hiện thâm nhập IDS
+- Nhận diện, phân tích mã độc
+- Tìm giao dịch gian lận
+- ứng dụng mà nhóm em làm Phát hiện tấn công web- phát hiện sqli, xss, csrf,dos/ddos,...
+
+slide 13: tiếp theo là chương 2, thu thập và xử lý dữ liệu
+phần 1 la mã, thu thập dữ liệu
+
+slide 14:
+Nguồn dữ liệu, thì tụi em thu thập từ nguồn dữ liệu công khai như github, kaggle,..
+
+slide 15: Tiền xử lý dữ liệu
+- tụi em sẽ loại bỏ trùng lập.
+- chuẩn hóa dữ liệu về dạng thường, chuẩn hóa bản mã ký tự utf-8
+Cuối cùng là trích đặc trưng, phần này em sẽ nói rõ hơn ở phần sau:
+
+slide 16: đề xuất mô hình và phương pháp
+
+slide 17:mô tả dữ liệu
+dữ liệu em chia làm 2 nhóm
+- nhóm 1: truy vấn an toàn, bình thường.
+- nhóm 2: truy vấn tấn công gồm 2 loại tấn công sqli và xss
+Cấu trúc dữ liệu ban đầu: gồm query, label
+Thống kê dữ liệu, dữ liệu ban đầu gần 90k mẫu
+Dữ liệu bị mấy cân bằng nghiêm trọng
+
+slide 18: tụi em sẽ cân bằng dữ liệu lại  bằng thuật toán randomoversampler
+
+slide 19: phần lựa chọn mô hình, tụi em chọn 5 mô hình phù hợp nhất với loại phân lớp, dưới đây là lý thuyết của 5 mô hình:
+
+slide 20:
+mô hình svm, là tìm đường ranh giới siêu phẳng để phân tách các lớp dữ liệu
+
+slide 21: 
+mô hình native bayes là thuật toán học có giám sát, đây là mô hình ham học, phân loại nhanh, xác định nhãng thông qua xác xuất
+
+slide 22: mô hình knn
+- đây là mô hình học có giám sát, mô hình knn là một mô hình lười học, quá trình học không rõ ràng
+- hoạt động dựa trên khoản cách
+- chọn k điểm gần nhất
+
+slide 23: cây quyết định
+- sử dụng quy tắt if...then để đưa ra quyết định
+
+slide 24: rừng ngẫu nhiên - đây là phương pháp tập hợp mô hình:
+- kết hợp nhiều cây quyết định để đưa ra dự đoán cuối cùng thông qua: số lượng bỏ phiếu của cây quyết định.
+
+slide 25: quan trọng nhất là trích đặc trưng văn bản:
+- chuyển từ dạng văn bản thành dạng số để mô hình máy học có thể hiểu.
+- mỗi văn bản thành một vector số học
+
+slide 27: Ví dụ
+- giả sử em có 3 câu
+- sau đó trích được tập từ vựng: đưa tất cả những từ vào tập này, sau đó loại bỏ trùng lập và phân biệt hoa thường.
+
+slide 28: sau đó dựa vào tập từ vựng để sinh ra vector cho mỗi câu, ví dụ câu này có 6 chiều, với tập dữ liệu em sinh ra gồm 5k chiều, nhưng trích đặc trưng như thông thường thì mô hình máy học không thông minh
+
+slide 32: sau đó thì gán trọng số cho mỗi văn bản, 
+ví dụ: ban đầu em sinh ra vector thì nó có trọng số là 0 hoặc 1,
+nhưng trong đó có những đặc trưng quan trọng hơn, có những loại hơi hơi quan trọng,... thì TF-IDF sẽ sử dụng một số công thức, để gán trọng số cho mỗi vector
+
+slide 38:
+nhờ những cách trích đặc trưng ở trên thì mô hình của bọn em sẽ thông minh hơn và kháng được ngụy trang
+
+slide 39: nghi thức kiểm tra, tụi em lựa chọn 2 nghi thức kiểm tra trong bài báo cáo này: k-fold và hold-out
+
+slide 43: đánh giá mô hình: đối với mô hình này chủ yếu em sẽ đánh giá bằng recall, tỷ lệ phát hiện đúng tấn công trong tổng tấn công thực sự, ví dụ, nếu 100 lượt tấn công máy phát hiện được 90, bỏ sót 10 thì recall sẽ là 90%
+- nếu recall càng cao thì số bỏ sót tấn công càng thấp.
+
+slide 44: đây là 15 đặc trưng quan trọng nhất
+
+slide 46: 
+
+slide 47:
+
